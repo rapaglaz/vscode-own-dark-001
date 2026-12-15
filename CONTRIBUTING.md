@@ -21,6 +21,8 @@ mise run install
 
 `mise tasks ls` lists all tasks.
 
+The CI workflow runs `mise run check` for every pull request and every push to `main`. Its job `Checks pass` reports the result.
+
 A pre-push hook runs `mise run check` when a push updates `main`, because a direct push bypasses the pull request. Pushes of other branches and tags skip it.
 
 ## Commits
