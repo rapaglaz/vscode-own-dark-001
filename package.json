@@ -2,10 +2,11 @@
   "name": "own-dark-001",
   "displayName": "Own Dark 001",
   "icon": "./images/logo-5.png",
-  "description": "A calm dark theme with cool blue-grey UI and pastel syntax highlighting, built for daily work.",
+  "description": "A calm dark theme and its light variant with cool blue-grey UI and soft syntax highlighting, built for daily work.",
   "keywords": [
     "theme",
     "dark",
+    "light",
     "color-theme",
     "pastel",
     "blue-grey",
@@ -36,6 +37,12 @@
         "uiTheme": "vs-dark",
         "path": "./themes/own-dark-001-color-theme.json",
         "displayName": "Own Dark 001"
+      },
+      {
+        "label": "own-light-001",
+        "uiTheme": "vs",
+        "path": "./themes/own-light-001-color-theme.json",
+        "displayName": "Own Light 001"
       }
     ],
     "configurationDefaults": {
