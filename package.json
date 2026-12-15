@@ -23,7 +23,7 @@
     "type": "git",
     "url": "https://github.com/rapaglaz/own-dark-001"
   },
-  "version": "0.6.0",
+  "version": "0.6.1",
   "engines": {
     "vscode": "^1.77.0"
   },
