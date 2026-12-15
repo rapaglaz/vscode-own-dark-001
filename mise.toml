@@ -16,6 +16,10 @@ run = "pnpm exec prettier --check ."
 description = "Format files with Prettier"
 run = "pnpm exec prettier --write ."
 
+[tasks.check]
+description = "Run all checks: formatting and package"
+depends = ["format:check", "pack"]
+
 [tasks.pack]
 description = "Build the .vsix package"
 run = "pnpm exec vsce pack --no-dependencies -o ./"

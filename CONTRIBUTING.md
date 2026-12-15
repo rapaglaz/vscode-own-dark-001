@@ -11,14 +11,17 @@ mise run install
 
 ## Tasks
 
-| Task                         | Description                         |
-| ---------------------------- | ----------------------------------- |
-| `mise run pack`              | Build the `.vsix` package           |
-| `mise run format:check`      | Check formatting with Prettier      |
-| `mise run format:write`      | Format files with Prettier          |
-| `mise run changelog:preview` | Print the notes of the next release |
+| Task                         | Description                            |
+| ---------------------------- | -------------------------------------- |
+| `mise run check`             | Check formatting and build the package |
+| `mise run pack`              | Build the `.vsix` package              |
+| `mise run format:check`      | Check formatting with Prettier         |
+| `mise run format:write`      | Format files with Prettier             |
+| `mise run changelog:preview` | Print the notes of the next release    |
 
 `mise tasks ls` lists all tasks.
+
+A pre-push hook runs `mise run check` when a push updates `main`, because a direct push bypasses the pull request. Pushes of other branches and tags skip it.
 
 ## Release
 
