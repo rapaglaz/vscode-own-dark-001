@@ -1,4 +1,4 @@
-# Own Dark 001
+# Own Theme 001
 
 A calm dark theme and its light variant, built for daily work.
 Cool blue-grey UI, soft syntax highlighting, low visual noise.
