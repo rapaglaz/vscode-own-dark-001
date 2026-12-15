@@ -23,6 +23,10 @@ mise run install
 
 A pre-push hook runs `mise run check` when a push updates `main`, because a direct push bypasses the pull request. Pushes of other branches and tags skip it.
 
+## Commits
+
+git-cliff builds the changelog from the commit types. `feat`, `fix`, `perf` and `docs` are visible and raise the version. All other types, for example `style` and `refactor`, are hidden and do not raise it. Use `feat` or `fix` for every color change that users can see.
+
 ## Release
 
 A release has two steps, because `main` accepts changes only through pull requests.
