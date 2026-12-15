@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# Makes a release in two steps, so that the merge of the pull request does not publish yet:
+# Prepares a release; the merge of its pull request publishes it through the Release workflow:
 #
 #   prepare [vX.Y.Z]  on an up-to-date main: sets the version in package.json, prepends the
 #                     changes to CHANGELOG.md with git-cliff on the branch chore/release-vX.Y.Z,
 #                     commits it, pushes the branch and opens a pull request. Without a version,
 #                     git-cliff computes it (cliff.toml, [bump]).
-#   tag               on main after that pull request is merged: creates the signed tag vX.Y.Z
-#                     on the release commit and pushes it. The Release workflow then packages
-#                     the extension, creates the GitHub Release and publishes to the Marketplace.
+#   tag               manual alternative, if the merge did not create the tag: creates the signed
+#                     tag vX.Y.Z on the release commit on main and pushes it, which starts the
+#                     same workflow.
 #
 # Usage: bash scripts/release.sh prepare [vX.Y.Z] | tag
 #        (or `mise run release:prepare [vX.Y.Z]` and `mise run release:tag`)
@@ -66,10 +66,9 @@ prepare() { # [version]
     git commit -S -m "chore(release): $version"
     git push --quiet -u origin "$branch"
     gh pr create --base main --head "$branch" --title "chore(release): $version" \
-        --body "This PR sets the version to $version and adds its changes to CHANGELOG.md. After the merge, run \`mise run release:tag\` on main to publish it."
+        --body "This PR sets the version to $version and adds its changes to CHANGELOG.md. The merge creates the tag and the GitHub Release and publishes the extension to the Marketplace."
 
-    echo "Review and merge the pull request, then run on main:"
-    echo "  git switch main && git pull --ff-only && mise run release:tag"
+    echo "Review and merge the pull request. The merge publishes $version."
 }
 
 tag() {
