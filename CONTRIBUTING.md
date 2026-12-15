@@ -29,15 +29,18 @@ git-cliff builds the changelog from the commit types. `feat`, `fix`, `perf` and 
 
 ## Release
 
-The merge of a release pull request publishes the extension. `mise run release:prepare` creates this pull request. It requires a clean working tree on `main` at the same commit as `origin/main`.
+A release has two steps: a pull request with the version and the changelog, and a signed tag that publishes the extension. The merge of the pull request does not publish anything. Both steps require a clean working tree on `main` at the same commit as `origin/main`.
 
 Requirements:
 
-- A GPG key for signed commits (`git commit -S`).
+- A GPG key for signed commits and tags (`git commit -S`, `git tag -s`).
 - The GitHub CLI with a login (`gh auth login`).
 
 ```sh
 mise run release:prepare   # on main: release branch, version, CHANGELOG.md, pull request
+# merge the pull request, then:
+git switch main && git pull --ff-only
+mise run release:tag       # signed tag; the Release workflow packages and publishes
 ```
 
 git-cliff computes the next version from the commits. To set the version by hand, pass it as an argument:
@@ -46,11 +49,11 @@ git-cliff computes the next version from the commits. To set the version by hand
 mise run release:prepare v0.4.0
 ```
 
-After the merge, the Release workflow runs the checks, creates the tag and the GitHub Release and publishes to the Marketplace. The release commit `chore(release): vX.Y.Z` must be the last commit of the push to `main`, and its version must match `package.json`.
+The tag starts the Release workflow, which runs the checks, creates the GitHub Release and publishes to the Marketplace. The release commit `chore(release): vX.Y.Z` must be the last commit on `main` when you run `release:tag`, and its version must match `package.json`.
 
-If the workflow fails, re-run its failed job. If the tag exists already, you can also start the workflow by hand with this tag, for example after a fix of the workflow itself.
+If the workflow fails, re-run its failed job. You can also start the workflow by hand with the existing tag, for example after a fix of the workflow itself.
 
-Releases are immutable: GitHub locks the tag and the `.vsix` file, and a version tag cannot be used again. Fix a broken release with a new version. The tag has no GPG signature. Instead, GitHub signs an attestation for the tag, the commit and the `.vsix` file:
+Releases are immutable: GitHub locks the tag and the `.vsix` file, and a version tag cannot be used again. Fix a broken release with a new version. In addition to the GPG signature of the tag, GitHub signs an attestation for the tag, the commit and the `.vsix` file:
 
 ```sh
 gh release verify v1.2.3
