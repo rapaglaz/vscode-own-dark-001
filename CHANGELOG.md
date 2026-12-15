@@ -1,3 +1,17 @@
+## [0.6.0](https://github.com/rapaglaz/vscode-own-dark-001/compare/v0.5.0...v0.6.0) (2026-12-15)
+
+### Features
+
+* **theme:** add light variant ([f4c0feb](https://github.com/rapaglaz/vscode-own-dark-001/commit/f4c0febc2ec1e5ab5205c37a9d7b45257e8793bb))
+
+### Bug Fixes
+
+* **ci:** publish to Marketplace with trusted publishing ([bbab78f](https://github.com/rapaglaz/vscode-own-dark-001/commit/bbab78f805474ddf83ee73f12dea2e45c04e1d32))
+
+### Documentation
+
+* update readme and screenshots ([46554aa](https://github.com/rapaglaz/vscode-own-dark-001/commit/46554aa877b17b8f6daeef6a64c1947feeead2ad))
+
 ## [0.5.0](https://github.com/rapaglaz/own-dark-001/compare/v0.4.0...v0.5.0) (2026-12-12)
 
 ### Changes
