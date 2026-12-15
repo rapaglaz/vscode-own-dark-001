@@ -33,5 +33,5 @@ description = "On main: version and CHANGELOG.md on a release branch and a pull 
 run = "bash scripts/release.sh prepare"
 
 [tasks."release:tag"]
-description = "On main after the release pull request: push the signed tag, which publishes the release"
+description = "Manual release, if the merge did not create the tag: push the signed tag from main"
 run = "bash scripts/release.sh tag"
