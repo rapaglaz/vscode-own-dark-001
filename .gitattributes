@@ -1,2 +1,5 @@
 # Set default behavior to automatically normalize line endings.
 * text=auto
+
+# GitHub leaves JSON out of the language statistics, but the themes are the source of this project.
+themes/*.json linguist-detectable
