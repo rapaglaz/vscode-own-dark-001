@@ -1,3 +1,9 @@
+## [0.6.1](https://github.com/rapaglaz/vscode-own-dark-001/compare/v0.6.0...v0.6.1) (2026-12-15)
+
+### Bug Fixes
+
+* describe the extension in its display name ([2ad875f](https://github.com/rapaglaz/vscode-own-dark-001/commit/2ad875fbfacdd67adac415697a240c2271066f86))
+
 ## [0.6.0](https://github.com/rapaglaz/vscode-own-dark-001/compare/v0.5.0...v0.6.0) (2026-12-15)
 
 ### Features
