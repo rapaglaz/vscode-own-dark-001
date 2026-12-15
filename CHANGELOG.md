@@ -1,3 +1,9 @@
+## [0.6.2](https://github.com/rapaglaz/vscode-own-dark-001/compare/v0.6.1...v0.6.2) (2026-12-15)
+
+### Bug Fixes
+
+* rename the extension to Own Theme 001 ([2ef0eaa](https://github.com/rapaglaz/vscode-own-dark-001/commit/2ef0eaa57e85206db1c13d1e74dc66712a27315b))
+
 ## [0.6.1](https://github.com/rapaglaz/vscode-own-dark-001/compare/v0.6.0...v0.6.1) (2026-12-15)
 
 ### Bug Fixes
